@@ -7,10 +7,15 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
 
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+
+@ApplicationScoped
 public class ConsoleApp {
     private final JsonSocioDao socioDao;
 
     // los DAOs/servicio se crean internamente
+    @Inject
     public ConsoleApp(JsonSocioDao socioDao) {
         this.socioDao = socioDao;
     }
@@ -56,4 +61,6 @@ public class ConsoleApp {
         System.out.println("Socio eliminado: " + s);
     }
 
+    public void run(Scanner scanner) {
+    }
 }
