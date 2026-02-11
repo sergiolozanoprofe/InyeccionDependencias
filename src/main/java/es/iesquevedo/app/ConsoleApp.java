@@ -1,17 +1,21 @@
 package es.iesquevedo.app;
 
-import es.iesquevedo.dao.JsonSocioDao;
+import es.iesquevedo.dao.SocioDao;
 import es.iesquevedo.modelo.Socio;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
 
+@ApplicationScoped
 public class ConsoleApp {
-    private final JsonSocioDao socioDao;
+    private final SocioDao socioDao;
 
     // los DAOs/servicio se crean internamente
-    public ConsoleApp(JsonSocioDao socioDao) {
+    @Inject
+    public ConsoleApp(SocioDao socioDao) {
         this.socioDao = socioDao;
     }
 
