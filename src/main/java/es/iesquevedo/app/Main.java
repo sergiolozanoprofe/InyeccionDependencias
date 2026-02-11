@@ -2,17 +2,25 @@ package es.iesquevedo.app;
 
 import es.iesquevedo.dao.JsonSocioDao;
 import es.iesquevedo.dao.JsonSocioDaoImpl;
+import org.jboss.weld.environment.se.Weld;
+import org.jboss.weld.environment.se.WeldContainer;
 
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
         // Inyección de dependencias simple a mano
-        String base = System.getProperty("user.dir");
+   /*     String base = System.getProperty("user.dir");
         JsonSocioDao socioDao = new JsonSocioDaoImpl(base + "/socios.json");
-        ConsoleApp app = new ConsoleApp(socioDao);
+        ConsoleApp app = new ConsoleApp(socioDao);*/
 
-        try (Scanner scanner = new Scanner(System.in)) {
+        Weld weld = new Weld();
+        WeldContainer container = weld.initialize();
+
+
+        try (container) {
+            ConsoleApp app= container.select(ConsoleApp.class).get();
+            Scanner scanner = new Scanner(System.in);
             boolean running = true;
             while (running) {
                 printMenu();

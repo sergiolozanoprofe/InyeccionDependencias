@@ -1,8 +1,13 @@
 package es.iesquevedo.modelo;
 
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+
+
 public class Socio {
     private String dni;
     private String nombre;
+
 
     public Socio(String dni, String nombre) {
         this.dni = dni;
