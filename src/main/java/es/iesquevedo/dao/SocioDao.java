@@ -5,7 +5,7 @@ import es.iesquevedo.modelo.Socio;
 import java.util.List;
 import java.util.Optional;
 
-public interface JsonSocioDao {
+public interface SocioDao {
     void load();
 
     void persist();
